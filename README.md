@@ -1,6 +1,6 @@
 # SigmaOS-libudev0-shim
 
-SigmaOS libudev0-shim component (Arch Linux inspired)
+SigmaOS libudev0-shim component (SigmaOS inspired)
 
 - **Category:** System Libraries
 - **Engine:** system_library

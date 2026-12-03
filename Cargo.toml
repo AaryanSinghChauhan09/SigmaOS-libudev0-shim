@@ -2,7 +2,7 @@
 name = "sigmaos-libudev0-shim"
 version = "0.1.0"
 edition = "2021"
-license = "MIT"
-description = "libudev.so.0 compatibility shim — SigmaOS component inspired by Arch Linux infrastructure."
+license = "GPL-3.0-or-later"
+description = "libudev.so.0 compatibility shim — SigmaOS component SigmaOS-native component"
 
 [dependencies]
