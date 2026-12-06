@@ -31,7 +31,9 @@ pub struct SymbolMap {
 
 impl SymbolMap {
     pub fn new(version: impl Into<String>) -> Self {
-        Self { version: version.into() }
+        Self {
+            version: version.into(),
+        }
     }
 
     pub fn resolve(&self, symbol: &str) -> Result<&'static str, ShimError> {
@@ -57,18 +59,31 @@ pub struct Libudev0Shim {
 
 impl Libudev0Shim {
     pub fn new() -> Self {
-        Self { symbol_map: SymbolMap::new("1.0") }
+        Self {
+            symbol_map: SymbolMap::new("1.0"),
+        }
     }
 
     pub fn check_symbol(&self, symbol: &str) -> Result<bool, ShimError> {
         self.symbol_map.resolve(symbol).map(|_| true)
     }
 
+    /// Resolve a libudev0 symbol name to its libudev1 equivalent.
+    pub fn resolve(&self, symbol: &str) -> Result<&'static str, ShimError> {
+        self.symbol_map.resolve(symbol)
+    }
+
     pub fn list_mappings(&self) -> Vec<(&'static str, &'static str)> {
         vec![
-            ("udev_device_new_from_syspath", "udev_device_new_from_devnum"),
+            (
+                "udev_device_new_from_syspath",
+                "udev_device_new_from_devnum",
+            ),
             ("udev_device_get_syspath", "udev_device_get_devnode"),
-            ("udev_enumerate_add_match_subsystem", "udev_enumerate_add_match_subsystem"),
+            (
+                "udev_enumerate_add_match_subsystem",
+                "udev_enumerate_add_match_subsystem",
+            ),
             ("udev_list_entry_get_name", "udev_list_entry_get_name"),
         ]
     }
