@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-libudev0-shim — CLI over the libudev0→libudev1 symbol map.
 //!
 //! Commands:

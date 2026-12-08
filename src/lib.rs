@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! libudev.so.0 compatibility shim for SigmaOS.
 //!
 //! Thin compatibility layer that maps old libudev0 symbols to libudev1.
