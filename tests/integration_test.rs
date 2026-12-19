@@ -1,10 +1,14 @@
-// Integration test for SigmaOS-libudev0-shim
-// Verifies the crate builds and links as a dependency.
-#![allow(unused_imports)]
+// SPDX-License-Identifier: GPL-3.0-or-later
+#![forbid(unsafe_code)]
 
-use sigmaos_libudev0_shim as _;
+use sigmaos_libudev0_shim::Libudev0Shim;
 
 #[test]
-fn crate_links_and_runs() {
-    assert_eq!(2 + 2, 4);
+fn shim_resolves_known_and_rejects_unknown_symbol() {
+    // Arrange
+    let shim = Libudev0Shim::new();
+
+    // Act & Assert
+    assert!(!shim.list_mappings().is_empty());
+    assert!(shim.resolve("nonexistent_udev_symbol_xyz").is_err());
 }
