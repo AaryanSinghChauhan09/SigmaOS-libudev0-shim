@@ -1,6 +1,6 @@
 ---
 name: sigmaos-libudev0-shim-maintenance
-description: Maintain SigmaOS-libudev0-shim (system): libudev.so.0 compatibility shim for SigmaOS with symbol mapping
+description: "Maintain SigmaOS-libudev0-shim (system): libudev.so.0 compatibility shim for SigmaOS with symbol mapping"
 ---
 
 # SigmaOS-libudev0-shim Maintenance & Parity Skill
