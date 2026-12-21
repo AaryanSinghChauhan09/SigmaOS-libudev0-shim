@@ -4,7 +4,7 @@ libudev.so.0 compatibility shim for SigmaOS with symbol mapping
 
 ## Component contract
 
-- **Provides:** udev-compatibility, symbol-shim
+- **Provides:** `udev-compatibility`, `symbol-shim`
 - **Maturity:** Implemented
 - **Language:** rust
 
